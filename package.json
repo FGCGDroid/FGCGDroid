@@ -1,0 +1,13 @@
+{
+  "name": "fgcgdroid-profile",
+  "private": true,
+  "description": "GitHub profile README for @FGCGDroid, rendered from data/config.json",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "fetch": "node scripts/fetch.mjs",
+    "render": "node scripts/render.mjs",
+    "build": "node scripts/fetch.mjs && node scripts/render.mjs",
+    "pin": "node scripts/render.mjs --pin"
+  }
+}

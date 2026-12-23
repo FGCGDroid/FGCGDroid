@@ -1,0 +1,55 @@
+{
+  "user": "FGCGDroid",
+  "name": "FGCGDroid",
+  "timezone": "Asia/Shanghai",
+  "taglineZh": "给 DeepSeek Harness 写点小工具。",
+  "taglineEn": "Small tools for DeepSeek Harness.",
+  "labels": {
+    "works": { "zh": "在写的", "en": "SELECTED WORK" },
+    "year": { "zh": "这一年", "en": "THE PAST YEAR" }
+  },
+  "now": {
+    "autoZh": "最近在写 {repo}",
+    "autoEn": "Lately: {repo}"
+  },
+  "year": {
+    "zh": "一年 {contributions} 次贡献。",
+    "en": "{contributions} contributions in all."
+  },
+  "footer": {
+    "quote": "写得慢一点，能用就行。",
+    "caption": "FGCGDroid · {year}"
+  },
+  "works": [
+    {
+      "repo": "FGCGDroid/blue",
+      "zh": "CTF 蓝队防御模式。资产、告警和任务记在本机 SQLite，风险操作先确认，证据可以导出。",
+      "en": "A blue-team mode for CTF defense. Assets, alerts and tasks live in local SQLite; risky actions ask first; evidence exports.",
+      "tags": ["66 tools", "19 skills", "SQLite"]
+    },
+    {
+      "repo": "FGCGDroid/rea-workbench",
+      "zh": "逆向分析工作台。分析和证据留下来，19 个技能，动作带权限检查。",
+      "en": "An evidence-first reverse-engineering workbench: 33 actions, 19 skills, permission checks on every action.",
+      "tags": ["33 actions", "19 skills", "RE"]
+    },
+    {
+      "repo": "FGCGDroid/dsh-craft-anything-mode",
+      "zh": "净室复刻模式。Study → Build → Check → Ready，带计划、规格和检查点。",
+      "en": "Clean-room replication mode: Study → Build → Check → Ready, with plans, specs, evidence and checkpoints.",
+      "tags": ["207 tests", "clean-room"]
+    },
+    {
+      "repo": "FGCGDroid/dsh-forge",
+      "zh": "上面两个的合集，共用任务、证据、审批和审计。",
+      "en": "The two above, combined into one session on a shared task, evidence, approval and audit layer.",
+      "tags": ["99 tests", "no runtime deps"]
+    }
+  ],
+  "more": [
+    "FGCGDroid/blue",
+    "FGCGDroid/rea-workbench",
+    "FGCGDroid/dsh-craft-anything-mode",
+    "FGCGDroid/dsh-forge"
+  ]
+}

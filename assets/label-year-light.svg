@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="54" viewBox="0 0 900 54" role="img" aria-label="这一年 · THE PAST YEAR" font-family="'Segoe UI','Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif"><title>这一年 · THE PAST YEAR</title><style>
+@keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}
+.pulse{animation:pulse 3.2s ease-in-out infinite}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.rise{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+@keyframes drift{from{transform:translateX(0)}to{transform:translateX(38px)}}
+.drift{animation:drift 18s ease-in-out infinite alternate}
+@media (prefers-reduced-motion:reduce){.pulse,.rise,.drift{animation:none}}
+</style><rect width="900" height="54" fill="#ffffff"/><rect x="24" y="18" width="4" height="18" rx="1.5" fill="#0969da"/><text x="34" y="33" font-size="18" font-family="'Segoe UI','Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-weight="600" fill="#1f2328">这一年</text><text x="100" y="32" font-size="11" font-family="'JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',monospace" letter-spacing="1.5" fill="#8c959f">THE PAST YEAR</text><line x1="221.3" y1="27" x2="876" y2="27" stroke="#d0d7de" stroke-width="1" opacity="0.7"/></svg>
