@@ -556,7 +556,7 @@ ${cfg.stories.map((st) => `  ${pic(`story-${st.tag.toLowerCase()}`, `${st.tag} �
 </p>
 
 <p>
-  <a href="./STORY.md">读完整版：我的插件理念与项目故事</a>
+  <a href="./STORY.md">读完整版：我的插件开发故事</a>
 </p>
 
 <p>
