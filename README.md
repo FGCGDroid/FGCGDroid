@@ -63,20 +63,18 @@
 
 <div align="center">
 
-<img src="https://github-readme-stats.vercel.app/api?username=FGCGDroid&show_icons=true&include_all_commits=true&hide_border=true&theme=github_dark&bg_color=0D1117&title_color=58A6FF&text_color=C9D1D9&icon_color=58A6FF" alt="GitHub Stats" height="170" />
+<img src="https://github-readme-stats.vercel.app/api?username=FGCGDroid&show_icons=true&hide_border=true&theme=github_dark&bg_color=0D1117&title_color=58A6FF&text_color=C9D1D9&icon_color=58A6FF" alt="GitHub Stats" height="170" />
 <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=FGCGDroid&layout=compact&hide_border=true&langs_count=8&theme=github_dark&bg_color=0D1117&title_color=58A6FF&text_color=C9D1D9" alt="Top Languages" height="170" />
 
 <img src="https://streak-stats.demolab.com?user=FGCGDroid&theme=tokyonight&hide_border=true&background=0D1117&border=0D1117&stroke=58A6FF&ring=58A6FF&fire=58A6FF&currStreakLabel=58A6FF" alt="GitHub Streak" />
 
-<img src="https://github-profile-trophy.vercel.app/?username=FGCGDroid&theme=onedark&no-frame=true&no-bg=true&margin-w=8&row=1&column=6" alt="Trophies" />
-
 </div>
 
-## Activity
+## Contributions
 
 <div align="center">
 
-<img src="https://github-readme-activity-graph.vercel.app/graph?username=FGCGDroid&bg_color=0D1117&color=58A6FF&line=58A6FF&point=FFFFFF&area=true&hide_border=true" alt="Activity Graph" width="100%" />
+<img src="https://ghchart.rshah.org/58A6FF/FGCGDroid" alt="Contribution Calendar" width="100%" />
 
 </div>
 
