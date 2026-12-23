@@ -34,8 +34,9 @@ const THEMES = {
   dark: { bg: '#05070a', panelA: '#0f141b', panelB: '#0a0e13', panel: '#0c1117', panel2: '#151c25', line: '#1e2b38', text: '#dce7f2', sub: '#93a6ba', muted: '#5f7388', accent: '#3ddc97', accent2: '#58a6ff' },
 };
 const PAINTS = Object.keys(THEMES.light);
-const ADAPTIVE = { adaptive: true, ...Object.fromEntries(PAINTS.map((k) => [k, ''])) };
-const modes = { light: THEMES.light, dark: THEMES.dark, narrow: ADAPTIVE };
+// The narrow layout is only used to render the PNG poster (rsvg-convert has no
+// CSS-variable support), so it gets a fixed palette rather than color variables.
+const modes = { light: THEMES.light, dark: THEMES.dark, narrow: THEMES.dark };
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const r1 = (n) => Math.round(n * 10) / 10;
