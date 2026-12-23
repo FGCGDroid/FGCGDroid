@@ -17,6 +17,11 @@ const avatar = await (async () => {
   }
   return null;
 })();
+const screens = (await Promise.all((cfg.screens ?? []).map(async (s) => {
+  try {
+    return { ...s, uri: `data:image/jpeg;base64,${(await readFile(new URL(s.file, root))).toString('base64')}` };
+  } catch { return null; }
+}))).filter(Boolean);
 
 const NOW = process.env.PROFILE_NOW ? new Date(process.env.PROFILE_NOW) : new Date();
 const yearNow = new Intl.DateTimeFormat('en-US', { timeZone: cfg.timezone || 'UTC', year: 'numeric' }).format(NOW);
@@ -88,11 +93,11 @@ function wrapText(str, maxW, size, maxLines = 2) {
 const fillYear = (sentence) => String(sentence).replace(/\{(\w+)\}/g, (all, k) => ({ year: yearNow, contributions: stats.contributions?.total ?? 0 }[k] ?? all));
 
 // ---------- small pieces ----------
-function chip(t, x, y, label, size = 11) {
+function chip(t, x, y, label, size = 11, fillKey = 'panel') {
   const w = Math.ceil(measure(label, { size, mono: true }) + 20);
   return {
     w,
-    svg: `<rect x="${r1(x)}" y="${r1(y)}" width="${w}" height="24" rx="12" ${paints(t, 'panel', 'line')} stroke-width="1"/>` +
+    svg: `<rect x="${r1(x)}" y="${r1(y)}" width="${w}" height="24" rx="12" ${paints(t, fillKey, 'line')} stroke-width="1"/>` +
       `<text x="${r1(x + w / 2)}" y="${r1(y + 16)}" text-anchor="middle" font-family="${MONO}" font-size="${size}" ${f(t, 'sub')}>${esc(label)}</text>`,
   };
 }
@@ -305,6 +310,75 @@ function footer(t, mode) {
   return svg(t, W, H, `${cfg.footer.quote} — ${cfg.name}`, b.join(''));
 }
 
+// ---------- about ----------
+function aboutCard(t, mode) {
+  const narrow = mode === 'narrow';
+  const W = narrow ? 420 : 900, x0 = narrow ? 8 : 16, cw = W - x0 * 2;
+  const size = narrow ? 13 : 14, maxW = cw - (narrow ? 54 : 64), lineH = narrow ? 23 : 25;
+  const items = [];
+  for (const para of cfg.about ?? []) {
+    const lines = wrapText(para, maxW, size, 3);
+    lines.forEach((line, i) => items.push({ line, first: i === 0 }));
+  }
+  const firstBase = narrow ? 40 : 46;
+  const H = firstBase + Math.max(0, items.length - 1) * lineH + 26;
+  const b = [`<rect x="${x0}" y="1" width="${cw}" height="${H - 2}" rx="14" ${paints(t, 'panel', 'line')} stroke-width="1"/>`];
+  items.forEach((it, i) => {
+    const y = firstBase + i * lineH;
+    if (it.first) b.push(`<circle cx="${x0 + 26}" cy="${r1(y - 4)}" r="2.2" ${f(t, 'accent')}/>`);
+    b.push(txt(t, x0 + 40, y, it.line, { size, key: 'sub' }));
+  });
+  return svg(t, W, H, (cfg.about ?? []).join(' '), b.join(''));
+}
+
+// ---------- stack ----------
+function stackCard(t, mode) {
+  const narrow = mode === 'narrow';
+  const W = narrow ? 420 : 900, x0 = narrow ? 8 : 16, cw = W - x0 * 2;
+  const size = narrow ? 11 : 12;
+  let row = 0, x = x0 + 20;
+  const pills = [];
+  for (const label of cfg.stack ?? []) {
+    const w = Math.ceil(measure(label, { size, mono: true }) + 20);
+    if (x + w > x0 + cw - 20 && x > x0 + 20) { row++; x = x0 + 20; }
+    pills.push({ label, x, y: 18 + row * 32 });
+    x += w + 8;
+  }
+  const H = 18 + (row + 1) * 32 + 4;
+  const b = [`<rect x="${x0}" y="1" width="${cw}" height="${H - 2}" rx="14" ${paints(t, 'panel', 'line')} stroke-width="1"/>`];
+  for (const p of pills) b.push(chip(t, p.x, p.y, p.label, size, 'bg').svg);
+  return svg(t, W, H, (cfg.stack ?? []).join(' · '), b.join(''));
+}
+
+// ---------- screenshots ----------
+function screensCard(t, mode) {
+  if (!screens.length) return '';
+  const narrow = mode === 'narrow';
+  const W = narrow ? 420 : 900, x0 = narrow ? 8 : 16, cw = W - x0 * 2;
+  const shot = (screen, i, x, y, w, h) =>
+    `<defs><clipPath id="shot${i}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10"/></clipPath></defs>` +
+    `<image href="${screen.uri}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice" clip-path="url(#shot${i})"/>` +
+    `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="none" ${s(t, 'line')} stroke-width="1"/>`;
+  const b = [`<rect x="${x0}" y="1" width="${cw}" height="${(narrow ? 526 : 300) - 2}" rx="14" ${paints(t, 'panel', 'line')} stroke-width="1"/>`];
+  if (narrow) {
+    const imgW = cw - 32, imgH = 210;
+    b.push(shot(screens[0], 0, x0 + 16, 18, imgW, imgH));
+    b.push(`<circle cx="${x0 + 21}" cy="250" r="2" ${f(t, 'accent')}/>` + txt(t, x0 + 30, 254, screens[0].caption, { size: 10, key: 'muted', mono: true }));
+    if (screens[1]) {
+      b.push(shot(screens[1], 1, x0 + 16, 274, imgW, imgH));
+      b.push(`<circle cx="${x0 + 21}" cy="506" r="2" ${f(t, 'accent')}/>` + txt(t, x0 + 30, 510, screens[1].caption, { size: 10, key: 'muted', mono: true }));
+    }
+    return svg(t, W, 526, screens.map((s) => s.caption).join(' · '), b.join(''));
+  }
+  const imgW = (cw - 40 - 20) / 2, imgH = 228;
+  screens.slice(0, 2).forEach((s, i) => {
+    const x = x0 + 20 + i * (imgW + 20);
+    b.push(shot(s, i, x, 20, imgW, imgH));
+    b.push(`<circle cx="${x + 5}" cy="268" r="2.2" ${f(t, 'accent')}/>` + txt(t, x + 14, 272, s.caption, { size: 11, key: 'muted', mono: true }));
+  });
+  return svg(t, W, 300, screens.map((s) => s.caption).join(' · '), b.join(''));
+}
+
 // ---------- write assets ----------
 const pinOnly = process.argv.includes('--pin');
 const assets = new URL('assets/', root);
@@ -324,10 +398,16 @@ async function emit(name, draw, which = ['light', 'dark', 'narrow']) {
   }
 }
 await emit('hero', hero);
+await emit('label-about', (t, mode) => label(t, mode, cfg.labels.about.zh, cfg.labels.about.en));
+await emit('about', aboutCard);
 await emit('label-works', (t, mode) => label(t, mode, cfg.labels.works.zh, cfg.labels.works.en));
 for (const [i, item] of cfg.works.entries()) await emit(`work-${item.repo.split('/')[1].toLowerCase()}`, (t, mode) => work(t, mode, item, i));
+await emit('label-screens', (t, mode) => label(t, mode, cfg.labels.screens.zh, cfg.labels.screens.en));
+await emit('screens', screensCard);
 await emit('label-year', (t, mode) => label(t, mode, cfg.labels.year.zh, cfg.labels.year.en));
 await emit('year', yearCard);
+await emit('label-stack', (t, mode) => label(t, mode, cfg.labels.stack.zh, cfg.labels.stack.en));
+await emit('stack', stackCard);
 await emit('footer', footer);
 
 // ---------- write README.md ----------
@@ -355,13 +435,28 @@ const readme = `<!-- Generated by scripts/render.mjs from data/config.json. Edit
 </p>
 
 <p>
+  ${pic('label-about', `${cfg.labels.about.zh} · ${cfg.labels.about.en}`)}
+  ${pic('about', (cfg.about ?? []).join(' '))}
+</p>
+
+<p>
   ${pic('label-works', `${cfg.labels.works.zh} · ${cfg.labels.works.en}`)}
 ${cfg.works.map((p) => `  ${link(`${GH}/${p.repo}`, pic(`work-${p.repo.split('/')[1].toLowerCase()}`, `${p.repo}: ${p.en || p.zh || ''}`))}`).join('\n')}
 </p>
 
 <p>
+  ${pic('label-screens', `${cfg.labels.screens.zh} · ${cfg.labels.screens.en}`)}
+  ${pic('screens', screens.map((s) => s.caption).join(' · '))}
+</p>
+
+<p>
   ${pic('label-year', `${cfg.labels.year.zh} · ${cfg.labels.year.en}`)}
   ${pic('year', fillYear(cfg.year.zh))}
+</p>
+
+<p>
+  ${pic('label-stack', `${cfg.labels.stack.zh} · ${cfg.labels.stack.en}`)}
+  ${pic('stack', (cfg.stack ?? []).join(' · '))}
 </p>
 
 <p>

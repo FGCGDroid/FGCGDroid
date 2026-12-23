@@ -5,9 +5,24 @@
   "taglineZh": "给 DeepSeek Harness 写点小工具。",
   "taglineEn": "Small tools for DeepSeek Harness.",
   "labels": {
+    "about": { "zh": "关于", "en": "ABOUT" },
     "works": { "zh": "在写的", "en": "SELECTED WORK" },
-    "year": { "zh": "这一年", "en": "THE PAST YEAR" }
+    "screens": { "zh": "截图", "en": "SCREENS" },
+    "year": { "zh": "这一年", "en": "THE PAST YEAR" },
+    "stack": { "zh": "技术栈", "en": "STACK" }
   },
+  "about": [
+    "主要折腾 DeepSeek Harness 插件。",
+    "方向是蓝队、逆向和净室复刻。",
+    "平时写 JavaScript / Node。",
+    "也写过一点 Android / Kotlin。",
+    "项目都还年轻，接口会变，用前先看 README。"
+  ],
+  "stack": ["JavaScript", "Node.js", "SQLite", "Android", "Kotlin", "Git", "Linux"],
+  "screens": [
+    { "file": "data/screens/blue.jpg", "caption": "blue · 右侧控制台" },
+    { "file": "data/screens/rea.jpg", "caption": "rea-workbench · 工作台" }
+  ],
   "now": {
     "autoZh": "最近在写 {repo}",
     "autoEn": "Lately: {repo}"
