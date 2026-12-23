@@ -29,8 +29,8 @@ jobs:
         with:
           node-version: 22
 
-      - name: Install SVG renderer
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq librsvg2-bin
+      - name: Install SVG renderer and CJK fonts
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq librsvg2-bin fonts-noto-cjk
 
       - name: Fetch stats
         run: node scripts/fetch.mjs

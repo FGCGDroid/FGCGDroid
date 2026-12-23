@@ -25,8 +25,8 @@ const screens = (await Promise.all((cfg.screens ?? []).map(async (s) => {
 
 const NOW = process.env.PROFILE_NOW ? new Date(process.env.PROFILE_NOW) : new Date();
 const yearNow = new Intl.DateTimeFormat('en-US', { timeZone: cfg.timezone || 'UTC', year: 'numeric' }).format(NOW);
-const FONT = "'Segoe UI','Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif";
-const SERIF = "'Iowan Old Style','Palatino Linotype','Songti SC','STSong','SimSun',serif";
+const FONT = "'Segoe UI','Noto Sans CJK SC','Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif";
+const SERIF = "'Iowan Old Style','Palatino Linotype','Noto Serif CJK SC','Songti SC','STSong','SimSun',serif";
 const MONO = "'JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',monospace";
 
 const THEMES = {
