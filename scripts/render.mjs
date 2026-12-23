@@ -30,8 +30,8 @@ const SERIF = "'Iowan Old Style','Palatino Linotype','Songti SC','STSong','SimSu
 const MONO = "'JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',monospace";
 
 const THEMES = {
-  light: { bg: '#eaf2fc', panelA: '#ffffff', panelB: '#eef6ff', panel: '#f6faff', panel2: '#e4f0fc', line: '#c9daee', text: '#1f2328', sub: '#4e5c6d', muted: '#7d8b9e', accent: '#0969da', accent2: '#1a7f37' },
-  dark: { bg: '#08111f', panelA: '#152034', panelB: '#0d1626', panel: '#101a2b', panel2: '#182639', line: '#26364d', text: '#e6edf3', sub: '#9aabbf', muted: '#6f7f94', accent: '#6cb6ff', accent2: '#3fb950' },
+  light: { bg: '#05070a', panelA: '#0f141b', panelB: '#0a0e13', panel: '#0c1117', panel2: '#151c25', line: '#1e2b38', text: '#dce7f2', sub: '#93a6ba', muted: '#5f7388', accent: '#3ddc97', accent2: '#58a6ff' },
+  dark: { bg: '#05070a', panelA: '#0f141b', panelB: '#0a0e13', panel: '#0c1117', panel2: '#151c25', line: '#1e2b38', text: '#dce7f2', sub: '#93a6ba', muted: '#5f7388', accent: '#3ddc97', accent2: '#58a6ff' },
 };
 const PAINTS = Object.keys(THEMES.light);
 const ADAPTIVE = { adaptive: true, ...Object.fromEntries(PAINTS.map((k) => [k, ''])) };
@@ -49,7 +49,7 @@ const pageBg = (t, w, h) => `<rect width="${w}" height="${h}" ${f(t, 'bg')}/><re
 const panelPaints = (t) => (t.adaptive ? 'style="fill:url(#pg);stroke:var(--line)"' : `fill="url(#pg)" stroke="${t.line}"`);
 const globalDefs = (t) =>
   '<defs>' +
-  `<pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.1" ${f(t, 'accent')} opacity="0.14"/></pattern>` +
+  `<pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" ${s(t, 'accent')} stroke-width="0.5" opacity="0.06"/><circle cx="3" cy="3" r="1.1" ${f(t, 'accent')} opacity="0.16"/></pattern>` +
   `<linearGradient id="pg" x1="0" y1="0" x2="1" y2="1">${stop(t, 'panelA', 1, 0)}${stop(t, 'panelB', 1, 1)}</linearGradient>` +
   '</defs>';
 
