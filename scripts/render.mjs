@@ -30,8 +30,8 @@ const SERIF = "'Iowan Old Style','Palatino Linotype','Songti SC','STSong','SimSu
 const MONO = "'JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',monospace";
 
 const THEMES = {
-  light: { bg: '#ffffff', panel: '#f6f8fa', panel2: '#eef2f6', line: '#d0d7de', text: '#1f2328', sub: '#57606a', muted: '#8c959f', accent: '#0969da', accent2: '#1a7f37' },
-  dark: { bg: '#0d1117', panel: '#161b22', panel2: '#1f242d', line: '#30363d', text: '#e6edf3', sub: '#8b949e', muted: '#6e7681', accent: '#58a6ff', accent2: '#3fb950' },
+  light: { bg: '#eaf2fc', panelA: '#ffffff', panelB: '#eef6ff', panel: '#f6faff', panel2: '#e4f0fc', line: '#c9daee', text: '#1f2328', sub: '#4e5c6d', muted: '#7d8b9e', accent: '#0969da', accent2: '#1a7f37' },
+  dark: { bg: '#08111f', panelA: '#152034', panelB: '#0d1626', panel: '#101a2b', panel2: '#182639', line: '#26364d', text: '#e6edf3', sub: '#9aabbf', muted: '#6f7f94', accent: '#6cb6ff', accent2: '#3fb950' },
 };
 const PAINTS = Object.keys(THEMES.light);
 const ADAPTIVE = { adaptive: true, ...Object.fromEntries(PAINTS.map((k) => [k, ''])) };
@@ -45,6 +45,13 @@ const paints = (t, fill, stroke) => (t.adaptive
   ? `style="${[fill ? `fill:var(--${fill})` : '', stroke ? `stroke:var(--${stroke})` : ''].filter(Boolean).join(';')}"`
   : `${fill ? `fill="${t[fill]}"` : ''} ${stroke ? `stroke="${t[stroke]}"` : ''}`.trim());
 const stop = (t, key, opacity, offset) => `<stop offset="${offset}" ${t.adaptive ? `style="stop-color:var(--${key})"` : `stop-color="${t[key]}"`} stop-opacity="${opacity}"/>`;
+const pageBg = (t, w, h) => `<rect width="${w}" height="${h}" ${f(t, 'bg')}/><rect width="${w}" height="${h}" fill="url(#dots)"/>`;
+const panelPaints = (t) => (t.adaptive ? 'style="fill:url(#pg);stroke:var(--line)"' : `fill="url(#pg)" stroke="${t.line}"`);
+const globalDefs = (t) =>
+  '<defs>' +
+  `<pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.1" ${f(t, 'accent')} opacity="0.14"/></pattern>` +
+  `<linearGradient id="pg" x1="0" y1="0" x2="1" y2="1">${stop(t, 'panelA', 1, 0)}${stop(t, 'panelB', 1, 1)}</linearGradient>` +
+  '</defs>';
 
 const adaptiveVars = () => `<style>:root{${PAINTS.map((k) => `--${k}:${THEMES.light[k]}`).join(';')}}@media (prefers-color-scheme:dark){:root{${PAINTS.map((k) => `--${k}:${THEMES.dark[k]}`).join(';')}}}</style>`;
 
@@ -60,7 +67,7 @@ const CSS = `
 
 const svg = (t, w, h, title, body) =>
   `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(title)}" font-family="${FONT}">` +
-  `<title>${esc(title)}</title><style>${CSS}${t.adaptive ? adaptiveVars() : ''}</style>${body}</svg>\n`;
+  `<title>${esc(title)}</title><style>${CSS}${t.adaptive ? adaptiveVars() : ''}</style>${globalDefs(t)}${body}</svg>\n`;
 
 function txt(t, x, y, str, { size = 14, key = 'text', weight = 400, anchor = 'start', mono = false, serif = false, italic = false, spacing = 0, opacity = 1 } = {}) {
   const a = [`x="${r1(x)}"`, `y="${r1(y)}"`, `font-size="${size}"`, `font-family="${mono ? MONO : serif ? SERIF : FONT}"`];
@@ -149,10 +156,9 @@ function hero(t, mode) {
   const narrow = mode === 'narrow';
   const W = narrow ? 420 : 900, H = narrow ? 328 : 300;
   const b = [];
-  b.push(`<rect width="${W}" height="${H}" ${f(t, 'bg')}/>`);
-  b.push(`<defs><pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" ${f(t, 'accent')} opacity="0.16"/></pattern>` +
-    `<radialGradient id="glow" cx="${narrow ? 0.5 : 0.84}" cy="${narrow ? 0.24 : 0.45}" r="0.85">${stop(t, 'accent', 0.2, 0)}${stop(t, 'accent', 0, 1)}</radialGradient></defs>`);
-  b.push(`<rect width="${W}" height="${H}" fill="url(#dots)"/><rect width="${W}" height="${H}" fill="url(#glow)"/>`);
+  b.push(pageBg(t, W, H));
+  b.push(`<defs><radialGradient id="glow" cx="${narrow ? 0.5 : 0.84}" cy="${narrow ? 0.24 : 0.45}" r="0.85">${stop(t, 'accent', 0.2, 0)}${stop(t, 'accent', 0, 1)}</radialGradient></defs>`);
+  b.push(`<rect width="${W}" height="${H}" fill="url(#glow)"/>`);
 
   if (narrow) {
     b.push(txt(t, 20, 26, `PROFILE / ${yearNow}`, { size: 9, key: 'muted', mono: true, spacing: 2 }));
@@ -201,7 +207,7 @@ function label(t, mode, zh, en) {
   const enX = x0 + 10 + zhW + 12;
   const lineX = enX + measure(en, { size: enSize, mono: true }) + en.length * 1.5 + 16;
   return svg(t, W, H, `${zh} · ${en}`,
-    `<rect width="${W}" height="${H}" ${f(t, 'bg')}/>` +
+    pageBg(t, W, H) +
     `<rect x="${x0}" y="${y0}" width="${narrow ? 3 : 4}" height="${narrow ? 15 : 18}" rx="1.5" ${f(t, 'accent')}/>` +
     txt(t, x0 + 10, y0 + (narrow ? 12 : 15), zh, { size: zhSize, weight: 600 }) +
     txt(t, enX, y0 + (narrow ? 11 : 14), en, { size: enSize, key: 'muted', mono: true, spacing: 1.5 }) +
@@ -216,8 +222,8 @@ function work(t, mode, item, i) {
   const title = item.repo.split('/')[1];
   const meta = stats.repos?.[item.repo];
   const metaStr = [meta?.language, meta?.stars !== undefined ? `★ ${meta.stars}` : ''].filter(Boolean).join('  ');
-  const b = [];
-  b.push(`<rect x="${cx0}" y="1" width="${cw}" height="${H - 2}" rx="14" ${paints(t, 'panel', 'line')} stroke-width="1"/>`);
+  const b = [pageBg(t, W, H)];
+  b.push(`<rect x="${cx0}" y="1" width="${cw}" height="${H - 2}" rx="14" ${panelPaints(t)} stroke-width="1"/>`);
   b.push(`<rect x="${cx0}" y="18" width="${narrow ? 3 : 4}" height="${H - 36}" rx="2" ${f(t, 'accent')} opacity="0.8"/>`);
   if (narrow) {
     b.push(txt(t, cx0 + 18, 30, String(i + 1).padStart(2, '0'), { size: 12, key: 'accent', mono: true, opacity: 0.7, spacing: 1 }));
@@ -267,8 +273,8 @@ function yearCard(t, mode) {
     ['关注', stats.followers ?? 0],
     ['PR', stats.mergedPRs ?? 0],
   ];
-  const b = [];
-  b.push(`<rect x="${cx0}" y="1" width="${cw}" height="${H - 2}" rx="14" ${paints(t, 'panel', 'line')} stroke-width="1"/>`);
+  const b = [pageBg(t, W, H)];
+  b.push(`<rect x="${cx0}" y="1" width="${cw}" height="${H - 2}" rx="14" ${panelPaints(t)} stroke-width="1"/>`);
 
   const chart = (x0, x1, top, base) => {
     const pts = weeks.map((v, k) => ({ x: x0 + (x1 - x0) * (k / (weeks.length - 1)), y: base - (v / max) * (base - top) }));
@@ -312,7 +318,7 @@ function footer(t, mode) {
   const narrow = mode === 'narrow';
   const W = narrow ? 420 : 900, H = narrow ? 190 : 200;
   const b = [];
-  b.push(`<rect width="${W}" height="${H}" ${f(t, 'bg')}/>`);
+  b.push(pageBg(t, W, H));
   b.push(txt(t, W / 2, narrow ? 34 : 40, cfg.name.toUpperCase(), { size: narrow ? 9 : 10, key: 'muted', mono: true, anchor: 'middle', spacing: narrow ? 3 : 4 }));
   b.push(`<line x1="${W / 2 - 120}" y1="${narrow ? 60 : 70}" x2="${W / 2 + 120}" y2="${narrow ? 60 : 70}" ${s(t, 'line')} stroke-width="1" opacity="0.7"/>`);
   b.push(`<rect x="${W / 2 - 3.5}" y="${(narrow ? 60 : 70) - 3.5}" width="7" height="7" transform="rotate(45 ${W / 2} ${narrow ? 60 : 70})" ${f(t, 'accent')} class="pulse"/>`);
@@ -341,7 +347,7 @@ function aboutCard(t, mode) {
   }
   const firstBase = narrow ? 40 : 46;
   const H = firstBase + Math.max(0, items.length - 1) * lineH + 26;
-  const b = [`<rect x="${x0}" y="1" width="${cw}" height="${H - 2}" rx="14" ${paints(t, 'panel', 'line')} stroke-width="1"/>`];
+  const b = [pageBg(t, W, H), `<rect x="${x0}" y="1" width="${cw}" height="${H - 2}" rx="14" ${panelPaints(t)} stroke-width="1"/>`];
   items.forEach((it, i) => {
     const y = firstBase + i * lineH;
     if (it.first) b.push(`<circle cx="${x0 + 26}" cy="${r1(y - 4)}" r="2.2" ${f(t, 'accent')}/>`);
@@ -364,7 +370,7 @@ function stackCard(t, mode) {
     x += w + 8;
   }
   const H = 18 + (row + 1) * 32 + 4;
-  const b = [`<rect x="${x0}" y="1" width="${cw}" height="${H - 2}" rx="14" ${paints(t, 'panel', 'line')} stroke-width="1"/>`];
+  const b = [pageBg(t, W, H), `<rect x="${x0}" y="1" width="${cw}" height="${H - 2}" rx="14" ${panelPaints(t)} stroke-width="1"/>`];
   for (const p of pills) b.push(chip(t, p.x, p.y, p.label, size, 'bg').svg);
   return svg(t, W, H, (cfg.stack ?? []).join(' · '), b.join(''));
 }
@@ -378,7 +384,7 @@ function screensCard(t, mode) {
     `<defs><clipPath id="shot${i}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10"/></clipPath></defs>` +
     `<image href="${screen.uri}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice" clip-path="url(#shot${i})"/>` +
     `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="none" ${s(t, 'line')} stroke-width="1"/>`;
-  const b = [`<rect x="${x0}" y="1" width="${cw}" height="${(narrow ? 526 : 300) - 2}" rx="14" ${paints(t, 'panel', 'line')} stroke-width="1"/>`];
+  const b = [pageBg(t, W, narrow ? 526 : 300), `<rect x="${x0}" y="1" width="${cw}" height="${(narrow ? 526 : 300) - 2}" rx="14" ${panelPaints(t)} stroke-width="1"/>`];
   if (narrow) {
     const imgW = cw - 32, imgH = 210;
     b.push(shot(screens[0], 0, x0 + 16, 18, imgW, imgH));
@@ -436,7 +442,7 @@ function proseCard(t, mode, doc) {
     y += narrow ? 4 : 6;
   }
   const H = Math.max(narrow ? 112 : 120, lastY + (narrow ? 24 : 28));
-  return svg(t, W, H, `${doc.tag || ''} · ${doc.title || ''}`, `<rect x="${x0}" y="1" width="${cw}" height="${H - 2}" rx="14" ${paints(t, 'panel', 'line')} stroke-width="1"/>${b.join('')}`);
+  return svg(t, W, H, `${doc.tag || ''} · ${doc.title || ''}`, `${pageBg(t, W, H)}<rect x="${x0}" y="1" width="${cw}" height="${H - 2}" rx="14" ${panelPaints(t)} stroke-width="1"/>${b.join('')}`);
 }
 
 // ---------- closing quote ----------
@@ -448,7 +454,7 @@ function quoteCard(t, mode) {
   const lines = wrapText(cfg.quote, maxW, size, 6);
   const top = narrow ? 54 : 64;
   const H = top + Math.max(0, lines.length - 1) * lineH + (narrow ? 48 : 54);
-  const b = [`<rect x="${x0}" y="1" width="${cw}" height="${H - 2}" rx="14" ${paints(t, 'panel', 'line')} stroke-width="1"/>`];
+  const b = [pageBg(t, W, H), `<rect x="${x0}" y="1" width="${cw}" height="${H - 2}" rx="14" ${panelPaints(t)} stroke-width="1"/>`];
   const dy = narrow ? 28 : 34;
   b.push(`<rect x="${W / 2 - 3.5}" y="${dy - 3.5}" width="7" height="7" transform="rotate(45 ${W / 2} ${dy})" ${f(t, 'accent')} class="pulse"/>`);
   lines.forEach((line, i) => b.push(txt(t, W / 2, top + i * lineH, line, { size, key: 'text', anchor: 'middle', serif: true, spacing: 0.5 })));
