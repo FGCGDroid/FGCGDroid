@@ -76,11 +76,30 @@ function txt(t, x, y, str, { size = 14, key = 'text', weight = 400, anchor = 'st
 const charW = (ch, size, mono = false) => (/[\u2E80-\u9FFF\uFF00-\uFFEF]/.test(ch) ? size : size * (mono ? 0.6 : 0.55));
 const measure = (str, { size, mono = false }) => [...String(str)].reduce((w, ch) => w + charW(ch, size, mono), 0);
 function wrapText(str, maxW, size, maxLines = 2) {
-  let lines = [], cur = '';
+  const tokens = [];
+  let buf = '';
   for (const ch of String(str)) {
-    if (measure(cur + ch, { size }) > maxW && cur) { lines.push(cur.trimEnd()); cur = ch === ' ' ? '' : ch; } else cur += ch;
+    if (/[A-Za-z0-9_./:@#+%&'-]/.test(ch)) buf += ch;
+    else {
+      if (buf) { tokens.push(buf); buf = ''; }
+      tokens.push(ch);
+    }
   }
-  if (cur) lines.push(cur);
+  if (buf) tokens.push(buf);
+  const noStart = new Set('，。、；：？！）》」』】…,.!?;:)');
+  const noEnd = new Set('（《「『【“');
+  let lines = [], cur = '';
+  for (const tok of tokens) {
+    if (!cur) { cur = tok.trimStart(); continue; }
+    if (measure(cur + tok, { size }) > maxW) {
+      if (noStart.has(tok)) { cur += tok; continue; }
+      let carry = '';
+      if (noEnd.has(cur.slice(-1))) { carry = cur.slice(-1); cur = cur.slice(0, -1); }
+      lines.push(cur.trimEnd());
+      cur = carry + (tok === ' ' ? '' : tok);
+    } else cur += tok;
+  }
+  if (cur.trim()) lines.push(cur.trimEnd());
   if (lines.length > maxLines) {
     lines = lines.slice(0, maxLines);
     let last = lines[maxLines - 1];
@@ -379,6 +398,63 @@ function screensCard(t, mode) {
   return svg(t, W, 300, screens.map((s) => s.caption).join(' · '), b.join(''));
 }
 
+// ---------- prose / story cards ----------
+function proseCard(t, mode, doc) {
+  const narrow = mode === 'narrow';
+  const W = narrow ? 420 : 900, x0 = narrow ? 8 : 16, cw = W - x0 * 2;
+  const textX = x0 + (narrow ? 22 : 34);
+  const maxW = cw - (narrow ? 44 : 68);
+  const fs = narrow ? 13 : 14, lineH = narrow ? 21 : 24;
+  const b = [];
+  let y = narrow ? 92 : 104;
+  let lastY = narrow ? 60 : 74;
+  b.push(txt(t, textX, narrow ? 32 : 40, doc.tag || '', { size: narrow ? 9 : 11, key: 'accent', mono: true, spacing: 1.5 }));
+  b.push(txt(t, textX, narrow ? 60 : 74, doc.title || '', { size: narrow ? 18 : 22, weight: 600 }));
+  const paragraph = (text) => {
+    for (const line of wrapText(text, maxW, fs, 999)) {
+      b.push(txt(t, textX, y, line, { size: fs, key: 'sub' }));
+      lastY = y;
+      y += lineH;
+    }
+    y += narrow ? 6 : 8;
+  };
+  for (const p of doc.paragraphs ?? []) paragraph(p);
+  for (const item of doc.items ?? []) {
+    b.push(`<circle cx="${textX - 12}" cy="${r1(y - 4)}" r="2.2" ${f(t, 'accent')}/>`);
+    b.push(txt(t, textX, y, item.title, { size: narrow ? 14 : 15, weight: 600 }));
+    lastY = y;
+    y += lineH;
+    if (item.body) paragraph(item.body);
+  }
+  for (const bullet of doc.bullets ?? []) {
+    b.push(`<circle cx="${textX - 12}" cy="${r1(y - 4)}" r="2.2" ${f(t, 'accent')}/>`);
+    for (const line of wrapText(bullet, maxW, fs, 999)) {
+      b.push(txt(t, textX, y, line, { size: fs, key: 'sub' }));
+      lastY = y;
+      y += lineH;
+    }
+    y += narrow ? 4 : 6;
+  }
+  const H = Math.max(narrow ? 112 : 120, lastY + (narrow ? 24 : 28));
+  return svg(t, W, H, `${doc.tag || ''} · ${doc.title || ''}`, `<rect x="${x0}" y="1" width="${cw}" height="${H - 2}" rx="14" ${paints(t, 'panel', 'line')} stroke-width="1"/>${b.join('')}`);
+}
+
+// ---------- closing quote ----------
+function quoteCard(t, mode) {
+  const narrow = mode === 'narrow';
+  const W = narrow ? 420 : 900, x0 = narrow ? 8 : 16, cw = W - x0 * 2;
+  const size = narrow ? 18 : 24, lineH = narrow ? 30 : 38;
+  const maxW = cw - (narrow ? 48 : 140);
+  const lines = wrapText(cfg.quote, maxW, size, 6);
+  const top = narrow ? 54 : 64;
+  const H = top + Math.max(0, lines.length - 1) * lineH + (narrow ? 48 : 54);
+  const b = [`<rect x="${x0}" y="1" width="${cw}" height="${H - 2}" rx="14" ${paints(t, 'panel', 'line')} stroke-width="1"/>`];
+  const dy = narrow ? 28 : 34;
+  b.push(`<rect x="${W / 2 - 3.5}" y="${dy - 3.5}" width="7" height="7" transform="rotate(45 ${W / 2} ${dy})" ${f(t, 'accent')} class="pulse"/>`);
+  lines.forEach((line, i) => b.push(txt(t, W / 2, top + i * lineH, line, { size, key: 'text', anchor: 'middle', serif: true, spacing: 0.5 })));
+  return svg(t, W, H, cfg.quote, b.join(''));
+}
+
 // ---------- write assets ----------
 const pinOnly = process.argv.includes('--pin');
 const assets = new URL('assets/', root);
@@ -404,10 +480,20 @@ await emit('label-works', (t, mode) => label(t, mode, cfg.labels.works.zh, cfg.l
 for (const [i, item] of cfg.works.entries()) await emit(`work-${item.repo.split('/')[1].toLowerCase()}`, (t, mode) => work(t, mode, item, i));
 await emit('label-screens', (t, mode) => label(t, mode, cfg.labels.screens.zh, cfg.labels.screens.en));
 await emit('screens', screensCard);
+await emit('label-mind', (t, mode) => label(t, mode, cfg.labels.mind.zh, cfg.labels.mind.en));
+await emit('mind', (t, mode) => proseCard(t, mode, cfg.mind));
+await emit('label-principles', (t, mode) => label(t, mode, cfg.labels.principles.zh, cfg.labels.principles.en));
+await emit('principles', (t, mode) => proseCard(t, mode, cfg.principles));
+await emit('label-story', (t, mode) => label(t, mode, cfg.labels.story.zh, cfg.labels.story.en));
+for (const story of cfg.stories) await emit(`story-${story.tag.toLowerCase()}`, (t, mode) => proseCard(t, mode, story));
+await emit('label-future', (t, mode) => label(t, mode, cfg.labels.future.zh, cfg.labels.future.en));
+await emit('future', (t, mode) => proseCard(t, mode, cfg.future));
 await emit('label-year', (t, mode) => label(t, mode, cfg.labels.year.zh, cfg.labels.year.en));
 await emit('year', yearCard);
 await emit('label-stack', (t, mode) => label(t, mode, cfg.labels.stack.zh, cfg.labels.stack.en));
 await emit('stack', stackCard);
+await emit('label-after', (t, mode) => label(t, mode, cfg.labels.after.zh, cfg.labels.after.en));
+await emit('quote', quoteCard);
 await emit('footer', footer);
 
 // ---------- write README.md ----------
@@ -450,6 +536,30 @@ ${cfg.works.map((p) => `  ${link(`${GH}/${p.repo}`, pic(`work-${p.repo.split('/'
 </p>
 
 <p>
+  ${pic('label-mind', `${cfg.labels.mind.zh} · ${cfg.labels.mind.en}`)}
+  ${pic('mind', `${cfg.mind.tag} · ${cfg.mind.title}`)}
+</p>
+
+<p>
+  ${pic('label-principles', `${cfg.labels.principles.zh} · ${cfg.labels.principles.en}`)}
+  ${pic('principles', `${cfg.principles.tag} · ${cfg.principles.title}`)}
+</p>
+
+<p>
+  ${pic('label-story', `${cfg.labels.story.zh} · ${cfg.labels.story.en}`)}
+${cfg.stories.map((st) => `  ${pic(`story-${st.tag.toLowerCase()}`, `${st.tag} · ${st.title}`)}`).join('\n')}
+</p>
+
+<p>
+  ${pic('label-future', `${cfg.labels.future.zh} · ${cfg.labels.future.en}`)}
+  ${pic('future', `${cfg.future.tag} · ${cfg.future.title}`)}
+</p>
+
+<p>
+  <a href="./STORY.md">读完整版：我的插件理念与项目故事</a>
+</p>
+
+<p>
   ${pic('label-year', `${cfg.labels.year.zh} · ${cfg.labels.year.en}`)}
   ${pic('year', fillYear(cfg.year.zh))}
 </p>
@@ -457,6 +567,11 @@ ${cfg.works.map((p) => `  ${link(`${GH}/${p.repo}`, pic(`work-${p.repo.split('/'
 <p>
   ${pic('label-stack', `${cfg.labels.stack.zh} · ${cfg.labels.stack.en}`)}
   ${pic('stack', (cfg.stack ?? []).join(' · '))}
+</p>
+
+<p>
+  ${pic('label-after', `${cfg.labels.after.zh} · ${cfg.labels.after.en}`)}
+  ${pic('quote', cfg.quote)}
 </p>
 
 <p>
