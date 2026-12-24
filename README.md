@@ -163,5 +163,5 @@ Forge 因此成为一个新的工程探索：提取已有项目里真正有价�
 ---
 
 <p align="center">
-  <a href="./STORY.md">完整开发记录</a> · <a href="https://github.com/FGCGDroid">GitHub</a>
+  <a href="./STORY.md">完整故事与设计历程</a> · <a href="https://github.com/FGCGDroid">GitHub</a>
 </p>
