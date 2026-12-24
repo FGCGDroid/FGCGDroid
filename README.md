@@ -1,5 +1,5 @@
 <p align="center">
-  <picture><source media="(max-width: 600px)" srcset="https://cdn.jsdelivr.net/gh/FGCGDroid/FGCGDroid@main/assets/banner-narrow.png"><img src="https://cdn.jsdelivr.net/gh/FGCGDroid/FGCGDroid@main/assets/banner-wide.png" alt="FGCGDroid — 给 DeepSeek Harness 写点小工具。" width="100%"></picture>
+  <picture><source media="(max-width: 600px)" srcset="https://cdn.jsdelivr.net/gh/FGCGDroid/FGCGDroid@1525e2de0c7c36c2ee98f61f3796c1b561d876c2/assets/banner-narrow.png"><img src="https://cdn.jsdelivr.net/gh/FGCGDroid/FGCGDroid@1525e2de0c7c36c2ee98f61f3796c1b561d876c2/assets/banner-wide.png" alt="FGCGDroid — 给 DeepSeek Harness 写点小工具。" width="100%"></picture>
 </p>
 
 <h2 align="center">从一个想法开始，做一些真正有用的工具</h2>
