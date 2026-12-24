@@ -1,10 +1,12 @@
-# FGCGDroid
+<p align="center">
+  <picture><source media="(max-width: 600px)" srcset="https://cdn.jsdelivr.net/gh/FGCGDroid/FGCGDroid@main/assets/banner-narrow.png"><img src="https://cdn.jsdelivr.net/gh/FGCGDroid/FGCGDroid@main/assets/banner-wide.png" alt="FGCGDroid — 给 DeepSeek Harness 写点小工具。" width="100%"></picture>
+</p>
 
-## 从一个想法开始，做一些真正有用的工具
+<h2 align="center">从一个想法开始，做一些真正有用的工具</h2>
 
-> 给 DeepSeek Harness 写点小工具。
+<p align="center"><strong>Independent Developer · AI-Assisted Engineering · Open Source</strong></p>
 
-**Independent Developer · AI-Assisted Engineering · Open Source**
+<p align="center"><strong>目录</strong> · <a href="#user-content-一个网站让我开始认真思考安全">Blue</a> · <a href="#user-content-不只是做出功能还要想清楚边界">REA · Craft · Forge</a> · <a href="#user-content-我逐渐形成的几条原则">原则</a> · <a href="#user-content-还在路上的想法">以后</a> · <a href="#user-content-关于-ai它是工具不是责任的替身">关于 AI</a> · <a href="#user-content-如果你愿意继续往下看">结尾</a></p>
 
 我是一名汽车专业的学生，也是一名业余开发者。
 
@@ -12,7 +14,7 @@
 
 我不是传统意义上从代码基础一路成长起来的开发者。我的工作方式更像一个产品负责人：发现问题、提出需求、定义边界、设计方案，再借助 AI 完成实现。代码生成之后，我还需要检查它、测试它、发现问题，然后决定是否接受。
 
-**AI 可以帮助我写代码，但不能替我承担判断。**
+> **AI 可以帮助我写代码，但不能替我承担判断。**
 
 我不想把自己包装成什么专家。我仍然在学习，也清楚自己的技术短板。比起假装无所不能，我更愿意把做过的东西、遇到的问题和还没完成的想法摆出来。
 
@@ -136,7 +138,7 @@ Forge 因此成为一个新的工程探索：提取已有项目里真正有价�
 
 我不认为"代码是不是全部由自己手写"是衡量开发价值的唯一标准。但我也不会把 AI 生成的成果直接当成自己的技术实力。
 
-**我负责提出问题、做出选择，并对最终交付的东西负责。**
+> **我负责提出问题、做出选择，并对最终交付的东西负责。**
 
 ---
 
@@ -150,7 +152,7 @@ Forge 因此成为一个新的工程探索：提取已有项目里真正有价�
 
 但我希望它们不只是某个时间点的个人作品。
 
-**我不一定要成为最后一个维护者。我更希望自己曾经做过的东西，能够被别人使用、理解、改进，甚至由后来者继续发展。**
+> **我不一定要成为最后一个维护者。我更希望自己曾经做过的东西，能够被别人使用、理解、改进，甚至由后来者继续发展。**
 
 开源项目最好的结局，不一定是永远由最初的作者维护，而是它在作者离开之后，依然拥有继续生长的可能。
 
@@ -160,4 +162,6 @@ Forge 因此成为一个新的工程探索：提取已有项目里真正有价�
 
 ---
 
-更完整的开发记录见 [《我的插件开发故事》](./STORY.md)。
+<p align="center">
+  <a href="./STORY.md">完整开发记录</a> · <a href="https://github.com/FGCGDroid">GitHub</a>
+</p>
