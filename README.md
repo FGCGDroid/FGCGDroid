@@ -1,5 +1,5 @@
 <p align="center">
-  <picture><source media="(max-width: 600px)" srcset="https://cdn.jsdelivr.net/gh/FGCGDroid/FGCGDroid@main/assets/header-narrow.png"><img src="https://cdn.jsdelivr.net/gh/FGCGDroid/FGCGDroid@main/assets/header-wide.png" alt="FGCGDroid — Independent Engineer · AI Systems Builder · Open Source Developer / 独立工程实践者 · AI 系统构建者 · 开源开发者. BUILD SYSTEMS. SOLVE PROBLEMS. PUSH BOUNDARIES. / 构建系统 · 解决问题 · 探索边界" width="100%"></picture>
+  <picture><source media="(max-width: 600px)" srcset="https://cdn.jsdelivr.net/gh/FGCGDroid/FGCGDroid@201e5c7a75904b9d5fdbc9427011e6eac8997487/assets/header-narrow.png"><img src="https://cdn.jsdelivr.net/gh/FGCGDroid/FGCGDroid@201e5c7a75904b9d5fdbc9427011e6eac8997487/assets/header-wide.png" alt="FGCGDroid — Independent Engineer · AI Systems Builder · Open Source Developer / 独立工程实践者 · AI 系统构建者 · 开源开发者. BUILD SYSTEMS. SOLVE PROBLEMS. PUSH BOUNDARIES. / 构建系统 · 解决问题 · 探索边界" width="100%"></picture>
 </p>
 
 ## ABOUT ME / 关于我
