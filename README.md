@@ -1,167 +1,101 @@
 <p align="center">
-  <picture><source media="(max-width: 600px)" srcset="https://cdn.jsdelivr.net/gh/FGCGDroid/FGCGDroid@1525e2de0c7c36c2ee98f61f3796c1b561d876c2/assets/banner-narrow.png"><img src="https://cdn.jsdelivr.net/gh/FGCGDroid/FGCGDroid@1525e2de0c7c36c2ee98f61f3796c1b561d876c2/assets/banner-wide.png" alt="FGCGDroid — 给 DeepSeek Harness 写点小工具。" width="100%"></picture>
+  <picture><source media="(max-width: 600px)" srcset="https://cdn.jsdelivr.net/gh/FGCGDroid/FGCGDroid@main/assets/header-narrow.png"><img src="https://cdn.jsdelivr.net/gh/FGCGDroid/FGCGDroid@main/assets/header-wide.png" alt="FGCGDroid — Independent Engineer · AI Systems Builder · Open Source Developer / 独立工程实践者 · AI 系统构建者 · 开源开发者. BUILD SYSTEMS. SOLVE PROBLEMS. PUSH BOUNDARIES. / 构建系统 · 解决问题 · 探索边界" width="100%"></picture>
 </p>
 
-<h2 align="center">从一个想法开始，做一些真正有用的工具</h2>
+## ABOUT ME / 关于我
 
-<p align="center"><strong>Independent Developer · AI-Assisted Engineering · Open Source</strong></p>
+I focus on building practical tools and systems at the intersection of artificial intelligence, security engineering, and software analysis.
 
-<p align="center"><strong>目录</strong> · <a href="#user-content-一个网站让我开始认真思考安全">Blue</a> · <a href="#user-content-不只是做出功能还要想清楚边界">REA · Craft · Forge</a> · <a href="#user-content-我逐渐形成的几条原则">原则</a> · <a href="#user-content-还在路上的想法">以后</a> · <a href="#user-content-关于-ai它是工具不是责任的替身">关于 AI</a> · <a href="#user-content-如果你愿意继续往下看">结尾</a></p>
+我专注于人工智能、安全工程与软件分析交叉领域，致力于把想法变成真正可用的工具与系统。
 
-我是一名汽车专业的学生，也是一名业余开发者。
+My approach emphasizes independent thinking, systematic design, engineering practicality, and continuous improvement.
 
-如果只看我的专业，可能很难想到我会花大量时间研究 AI 插件、网站安全、逆向分析和工程工具。但这些事情恰好成了我课余生活里很重要的一部分。
-
-我不是传统意义上从代码基础一路成长起来的开发者。我的工作方式更像一个产品负责人：发现问题、提出需求、定义边界、设计方案，再借助 AI 完成实现。代码生成之后，我还需要检查它、测试它、发现问题，然后决定是否接受。
-
-> **AI 可以帮助我写代码，但不能替我承担判断。**
-
-我不想把自己包装成什么专家。我仍然在学习，也清楚自己的技术短板。比起假装无所不能，我更愿意把做过的东西、遇到的问题和还没完成的想法摆出来。
+我重视独立思考、系统化设计、工程实用性与持续迭代，相比追逐技术概念，更关注实际问题的解决。
 
 ---
 
-## 一个网站，让我开始认真思考安全
+## AREAS OF INTEREST / 技术方向
 
-### Blue：让小网站也多一道防线
+**01 — AI ENGINEERING / 人工智能工程**
 
-我做 Blue 的起点，并不是想开发一个宏大的安全平台。
+Agent orchestration, multi-agent collaboration, intelligent workflows, and system integration.
 
-有一次，我看到一个小型网站被公开传播后遭到攻击。对经营者来说，网站可能只是业务的一部分；但对攻击者来说，它可能只是一个随手就能试探的目标。
+智能体编排、多智能体协作、自动化工作流与系统集成。
 
-我开始想：**如果一个小网站没有预算购买昂贵的安全服务，难道它就只能听天由命吗？**
+**02 — SECURITY ENGINEERING / 安全工程**
 
-这成了 Blue 最初的出发点。
+Defensive architecture, threat detection, security automation, and intelligent defense systems.
 
-我希望做一个成本更低、能够自己部署、又能帮助使用者理解攻击行为的防御工具。它不需要假装自己能解决所有安全问题，但至少应该在能力范围内，为网站多提供一道防线。
+防御架构、威胁检测、安全自动化与智能防御系统。
 
-随着开发推进，Blue 从最初的插件想法逐渐长出更多部分：
+**03 — REVERSE ENGINEERING / 逆向工程**
 
-- 多智能体协同分析与防御调度；
-- 本地 SQLite 数据存储和审计记录；
-- 检测规则、IOC、诱饵与攻击行为分析；
-- 攻击过程可视化和防御决策；
-- 通过真实观测案例持续积累的打法库。
+Software analysis, structural exploration, capability extraction, and technical investigation.
 
-我也把自己服务器上观察到的攻击行为整理进项目。它们不是为了让 README 看起来热闹，而是希望检测逻辑能从真实情况中得到反馈。
+软件分析、程序结构探索、功能提取与技术研究。
 
-Blue 目前有内置检测打法，也积累了真实观测案例。它仍然有边界：**它不是专业 DDoS/CC 清洗服务，也不应该被宣传成万能防御系统。**
+**04 — OPEN SOURCE / 开源生态**
 
-我自己使用时会采用自动拦截策略；面向其他部署者，我更重视观察、模拟和人工判断，让使用者知道系统为什么提出某个防御建议，而不是把所有决定都交给 AI。
+Reusable tools, modular architecture, practical engineering solutions, and community-driven development.
 
-我希望 Blue 能给小型网站一个现实的选择：不是昂贵安全服务的替代品，而是在预算有限时，仍然可以尝试的一层基础保护。
-
-**项目：** [FGCGDroid/blue](https://github.com/FGCGDroid/blue)
+可复用工具、模块化架构、实用工程方案与社区协作开发。
 
 ---
 
-## 不只是做出功能，还要想清楚边界
+## SELECTED PROJECTS / 代表项目
 
-### REA：让分析过程更有秩序
+### [BLUE](https://github.com/FGCGDroid/blue) — AI-Powered Defensive Security System
 
-逆向分析很容易变成一连串工具调用，但真正重要的并不只是"能不能执行"。
+A DSH blue-team defense plugin built around local SQLite facts, audit trails, multi-agent roles, evidence, and a playbook library.
 
-我围绕 REA Workbench 探索分析工作流、证据整理和权限约束。我希望工具能区分观察到的事实、推导出的结论和仍然未知的部分，也希望它知道哪些事情不应该擅自做。
+面向 DSH 的蓝队防御插件，围绕本机 SQLite 事实库、审计记录、多智能体角色、证据与可积累的打法库构建。
 
-公开版本与个人使用版本有不同的约束边界。这不是为了制造神秘感，而是因为工具的使用场景不同，应该承担的风险也不同。
+### [REA WORKBENCH](https://github.com/FGCGDroid/rea-workbench) — Reverse Engineering & Analysis Toolkit
 
-**项目：** [FGCGDroid/rea-workbench](https://github.com/FGCGDroid/rea-workbench)
+An evidence-first reverse-engineering workbench: analysis pipeline, evidence ledger, unknowns, coverage, and reports.
 
-### Craft：让 AI 工作过程更可检查
+证据优先的逆向分析工作台：五段式分析流水线、证据台账、未知项、覆盖率与报告。
 
-AI 很擅长快速生成内容，但复杂任务不能只靠一句指令和一次输出。
+### [CRAFT ANYTHING MODE](https://github.com/FGCGDroid/dsh-craft-anything-mode) — Clean-Room Replication & AI Workflow
 
-Craft 的探索重点，是把任务拆解、执行计划、阶段检查点和结果验证组织起来。比起让 AI 一口气做完，我更希望每一步都有依据、有记录，也能在出现偏差时及时停下来。
+A DSH mode that turns observed behavior into specs, plans, checks, and reviewable builds.
 
-**项目：** [FGCGDroid/dsh-craft-anything-mode](https://github.com/FGCGDroid/dsh-craft-anything-mode)
-
-### Forge：不想永远依赖别人的上游
-
-做插件的过程中，我越来越在意一个问题：如果一个项目只是把上游服务接进来，那么上游一旦变化或停止，插件本身还能剩下多少能力？
-
-我并不排斥 MCP 或第三方服务。它们很有价值，但我不希望核心能力完全寄托在外部依赖上。
-
-Forge 因此成为一个新的工程探索：提取已有项目里真正有价值的能力，研究如何用更轻量、独立的原生 JavaScript 方式重新组织它们。
-
-它的目标是减少不必要的依赖，让插件本身更容易理解、维护和继续发展。这里有些工作仍在推进，规划不等于已经完成。
-
-**项目：** [FGCGDroid/dsh-forge](https://github.com/FGCGDroid/dsh-forge)
+面向 DSH 的净室复刻与工程工作流，把观察整理成规格、计划、检查与可复核的结果。
 
 ---
 
-## 我逐渐形成的几条原则
+## ENGINEERING PHILOSOPHY / 工程理念
 
-这些原则不是从书里抄来的口号，而是在做项目、踩坑和反复修改的过程中慢慢形成的。
+```text
+Understand before building.
+构建之前，先理解问题。
 
-### 让核心能力尽可能留在自己手里
+Architecture before complexity.
+复杂之前，先建立架构。
 
-可以依赖外部服务，但要清楚依赖在哪里、失效后会发生什么。一个插件不应该只是上游的包装壳。
+Efficiency before resource waste.
+追求效率，拒绝无意义的资源消耗。
 
-### 安全边界不能为了功能让路
-
-权限、数据来源、信任边界和人工审批机制，应该在设计时就考虑，而不是等出了问题再补。
-
-### 能够验证，比看起来先进更重要
-
-真实测试、实际记录和可追溯的结果，比宣传中的技术名词更有说服力。
-
-### 不为了重构而重构
-
-重构应该解决维护困难、架构臃肿或依赖失控等真实问题。不是每个项目都需要推倒重来。
-
-### 开源不是无限义务
-
-我愿意分享成果，也希望社区能够使用和改进它们。但开源不代表开发者必须永远无偿承担所有维护成本。一个项目要走得远，也需要尊重维护者的时间和劳动。
+Reliability before appearance.
+可靠性优先于表面表现。
+```
 
 ---
 
-## 还在路上的想法
+## CURRENT FOCUS / 当前探索
 
-我还有一些想继续探索的方向：
+Exploring autonomous AI workflows, multi-agent architectures, security automation, and modular engineering systems.
 
-- 让 Blue 的架构逐步优化，并继续完善 SOC 可视化；
-- 探索带有完整性校验、签名和来源验证机制的可信知识库；
-- 研究 REA、Craft、Forge 之间可以融合的工程能力；
-- 尝试更轻量、独立运行的 DSH 插件；
-- 将来如果智能汽车越来越依赖软件和云端协同，也希望把安全防护的思路带入汽车领域。
+持续探索自主 AI 工作流、多智能体架构、安全自动化与模块化工程系统。
 
-这些是未来方向，不是已经交付的功能。我更愿意把它们标记为探索，而不是提前写成成绩。
-
----
-
-## 关于 AI：它是工具，不是责任的替身
-
-我大量使用 AI 辅助开发，也知道这会带来风险。
-
-生成的代码可能有漏洞，设计可能有盲点，测试可能遗漏边界情况。一个看起来完整的项目，也可能只是把复杂问题藏在了界面后面。
-
-所以我越来越重视需求是否清楚、架构是否合理、权限是否克制、结果能否验证，以及出了问题能不能追溯。
-
-我不认为"代码是不是全部由自己手写"是衡量开发价值的唯一标准。但我也不会把 AI 生成的成果直接当成自己的技术实力。
-
-> **我负责提出问题、做出选择，并对最终交付的东西负责。**
-
----
-
-## 如果你愿意继续往下看
-
-这里的每个仓库，都记录着一段不同的尝试。
-
-有些项目已经可以使用，有些还在持续调整，也有些只是刚刚找到方向。我会尽量把完成的内容、存在的限制和未来计划分开说明。
-
-我不确定自己会维护这些项目多久，也不确定它们最终会走到哪里。
-
-但我希望它们不只是某个时间点的个人作品。
-
-> **我不一定要成为最后一个维护者。我更希望自己曾经做过的东西，能够被别人使用、理解、改进，甚至由后来者继续发展。**
-
-开源项目最好的结局，不一定是永远由最初的作者维护，而是它在作者离开之后，依然拥有继续生长的可能。
-
----
-
-*Built with curiosity, AI assistance, and a willingness to keep improving.*
+**Full story & design notes / 完整故事与插件设计历程:** [STORY.md](./STORY.md)
 
 ---
 
 <p align="center">
-  <a href="./STORY.md">完整故事与设计历程</a> · <a href="https://github.com/FGCGDroid">GitHub</a>
+  <strong>INDEPENDENT BY DESIGN.<br>
+  PRACTICAL BY NATURE.<br>
+  ALWAYS EVOLVING.</strong>
 </p>
+
+<p align="center"><strong>独立思考，务实构建，持续进化。</strong></p>
